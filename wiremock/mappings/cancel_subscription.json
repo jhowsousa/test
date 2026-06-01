@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/v1/partners/[^/]+/subscriptions/[^/]+:cancel",
+    "bodyPatterns": [
+      {
+        "equalToJson": "{\"cancellationReason\": \"CANCELLATION_REASON_REMORSE\", \"cancelImmediately\": true}"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "cancel_subscription_response.json"
+  }
+}

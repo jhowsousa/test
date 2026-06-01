@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPattern": "/v1/partners/[^/]+/subscriptions(\\?subscriptionId=.*)?",
+    "queryParameters": {
+      "subscriptionId": {
+        "matches": ".*"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "create_subscription_response.json"
+  }
+}

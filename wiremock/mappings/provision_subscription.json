@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/v1/partners/[^/]+/subscriptions:provision",
+    "queryParameters": {
+      "subscriptionId": {
+        "matches": ".+"
+      }
+    },
+    "bodyPatterns": [
+      {
+        "equalToJson": "{\"subscription\": {\"lineItems\": [{\"product\": \"partners/p1/products/prod1\"}], \"partnerUserToken\": \"user_123\", \"serviceLocation\": {\"regionCode\": \"US\"}}}"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "provision_subscription_response.json"
+  }
+}

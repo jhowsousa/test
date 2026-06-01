@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/v1/partners/[^/]+/subscriptions/[^/]+:extend",
+    "bodyPatterns": [
+      {
+        "equalToJson": "{\"requestId\": \"req_123\", \"extension\": {\"partnerUserToken\": \"user_123\", \"duration\": {\"unit\": \"MONTH\", \"count\": 1}}}"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "extend_subscription_response.json"
+  }
+}

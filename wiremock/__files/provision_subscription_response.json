@@ -1,0 +1,10 @@
+{
+  "name": "partners/p1/subscriptions/sub_prov_123",
+  "partnerUserToken": "user_123",
+  "state": "STATE_CREATED",
+  "lineItems": [
+    {
+      "product": "partners/p1/products/prod1"
+    }
+  ]
+}

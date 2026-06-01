@@ -1,0 +1,7 @@
+{
+  "userSession": {
+    "token": "session_token_br_abc",
+    "redirectUri": "https://payments.google.com/reseller/link?token=session_token_br_abc",
+    "encryptedUserData": "eyJwYXJ0bmVyX3VzZXJfdG9rZW4iOiJ1c2VyXzEyM19iciIsInByb2R1Y3RfaWQiOiJwcm9kX2JyXzAwMSJ9"
+  }
+}

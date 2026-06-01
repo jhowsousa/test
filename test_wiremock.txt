@@ -1,0 +1,96 @@
+import requests
+import json
+
+BASE_URL = "http://localhost:8080"
+
+def test_endpoint(name, method, path, payload=None, params=None):
+    print(f"\n--- Testando: {name} ---")
+    url = f"{BASE_URL}{path}"
+    try:
+        if method == "GET":
+            response = requests.get(url, params=params)
+        else:
+            response = requests.post(url, json=payload, params=params)
+        
+        print(f"Status: {response.status_code}")
+        if response.status_code == 200:
+            data = response.json()
+            print("✅ Resposta recebida com sucesso!")
+            # Se for o mock de produtos, mostra o primeiro
+            if "products" in data:
+                print(f"   Primeiro Produto: {data['products'][0]['titles'][0]['text']} ({data['products'][0]['name']})")
+            # Se for o mock de sessão, mostra o token
+            if "userSession" in data:
+                print(f"   Session Token: {data['userSession']['token']}")
+            # Se for o mock de assinatura, mostra o ID
+            if "name" in data and "subscriptions" in data.get("name", ""):
+                print(f"   Subscription ID: {data['name']}")
+            # Se for resposta de cancelamento
+            if "subscription" in data:
+                state = data['subscription'].get('state', 'N/A')
+                print(f"   Estado da Assinatura: {state}")
+        else:
+            print(f"❌ Erro: {response.status_code} - {response.text}")
+    except Exception as e:
+        print(f"❌ Erro de conexão: {e} (O WireMock está rodando?)")
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("Iniciando testes de validação do WireMock - Google Reseller")
+    print("=" * 60)
+    
+    # 1. Testar OAuth2 Token
+    oauth_payload = {
+        "grant_type": "client_credentials",
+        "client_id": "test",
+        "client_secret": "test"
+    }
+    test_endpoint("OAuth2 - Gerar Token", "POST", "/oauth2/v4/token", payload=oauth_payload)
+    
+    # 2. Testar Listagem de Produtos (Brasil)
+    test_endpoint("List Products BR", "GET", "/v1/partners/p1/products")
+    
+    # 3. Testar Geração de Sessão (Brasil)
+    session_payload = {
+        "intentPayload": {
+            "createIntent": {
+                "subscription": {
+                    "lineItems": [{"product": "partners/p1/products/google_one_br_100gb"}],
+                    "partnerUserToken": "user_123_br",
+                    "serviceLocation": {"regionCode": "BR"}
+                },
+                "subscriptionId": "sub_br_123"
+            }
+        }
+    }
+    test_endpoint("Generate Session BR", "POST", "/v1/partners/p1/userSessions:generate", payload=session_payload)
+
+    # 4. Testar Criação de Assinatura (Brasil - Real SKU)
+    create_payload = {
+        "lineItems": [{"product": "partners/p1/products/google_one_br_100gb"}],
+        "partnerUserToken": "user_br_real",
+        "serviceLocation": {"regionCode": "BR", "postalCode": "01310-100"}
+    }
+    test_endpoint("Create Subscription BR (Real SKU)", "POST", "/v1/partners/p1/subscriptions", 
+                  payload=create_payload, params={"subscriptionId": "sub_real_123"})
+    
+    # 5. Testar Consulta de Assinatura
+    test_endpoint("Get Subscription", "GET", "/v1/partners/p1/subscriptions/sub_123")
+    
+    # 6. Testar Cancelamento de Assinatura
+    cancel_payload = {
+        "cancellationReason": "CANCELLATION_REASON_REMORSE",
+        "cancelImmediately": True
+    }
+    test_endpoint("Cancel Subscription BR", "POST", "/v1/partners/p1/subscriptions/sub_br_123:cancel", 
+                  payload=cancel_payload)
+    
+    # 7. Testar Suspensão de Assinatura
+    test_endpoint("Suspend Subscription", "POST", "/v1/partners/p1/subscriptions/sub_123:suspend", payload={})
+    
+    # 8. Testar Reativação de Assinatura
+    test_endpoint("Resume Subscription", "POST", "/v1/partners/p1/subscriptions/sub_123:resume", payload={})
+    
+    print("\n" + "=" * 60)
+    print("Testes finalizados!")
+    print("=" * 60)

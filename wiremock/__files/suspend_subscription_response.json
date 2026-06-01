@@ -1,0 +1,6 @@
+{
+  "subscription": {
+    "name": "partners/p1/subscriptions/sub_123",
+    "state": "STATE_SUSPENDED"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "message": {
+    "data": "eyJuYW1lIjogInBhcnRuZXJzL3AxL3N1YnNjcmlwdGlvbnMvc3ViX2JyXzEyMyIsICJzdGF0ZSI6ICJTVEFURV9BQ1RJVkUiLCAidXBkYXRlVGltZSI6ICIyMDI2LTA1LTI4VDEyOjA1OjAwWiJ9",
+    "attributes": {
+      "sequenceNumber": "1",
+      "state": "STATE_ACTIVE",
+      "endUserEntitled": "true"
+    }
+  }
+}

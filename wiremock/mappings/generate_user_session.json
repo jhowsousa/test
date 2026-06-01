@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/v1/partners/[^/]+/userSessions:generate",
+    "bodyPatterns": [
+      {
+        "equalToJson": "{\"intentPayload\": {\"createIntent\": {\"subscription\": {\"lineItems\": [{\"product\": \"partners/p1/products/google_one_br_100gb\"}], \"partnerUserToken\": \"user_123_br\", \"serviceLocation\": {\"regionCode\": \"BR\"}}, \"subscriptionId\": \"sub_br_123\"}}}"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "generate_user_session_response.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "partners/p1/subscriptions/sub_real_123",
+  "partnerUserToken": "user_br_real",
+  "state": "STATE_ACTIVE",
+  "lineItems": [
+    {
+      "product": "partners/p1/products/google_one_br_100gb",
+      "amount": {
+        "currencyCode": "BRL",
+        "amountMicros": 6990000
+      }
+    }
+  ],
+  "createTime": "2026-05-29T10:00:00Z"
+}

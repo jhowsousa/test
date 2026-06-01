@@ -1,0 +1,12 @@
+{
+  "name": "partners/p1/subscriptions/sub_123",
+  "partnerUserToken": "user_123",
+  "state": "STATE_ACTIVE",
+  "lineItems": [
+    {
+      "product": "partners/p1/products/prod1",
+      "state": "LINE_ITEM_STATE_ACTIVE"
+    }
+  ],
+  "cycleEndTime": "2026-06-28T12:00:00Z"
+}

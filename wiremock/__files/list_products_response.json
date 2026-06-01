@@ -1,0 +1,43 @@
+{
+  "products": [
+    {
+      "name": "partners/p1/products/google_one_br_100gb",
+      "titles": [
+        {
+          "languageCode": "pt-BR",
+          "text": "Google One 100GB"
+        }
+      ],
+      "productType": "PRODUCT_TYPE_SUBSCRIPTION",
+      "regionCodes": [
+        "BR"
+      ]
+    },
+    {
+      "name": "partners/p1/products/google_one_br_200gb",
+      "titles": [
+        {
+          "languageCode": "pt-BR",
+          "text": "Google One 200GB"
+        }
+      ],
+      "productType": "PRODUCT_TYPE_SUBSCRIPTION",
+      "regionCodes": [
+        "BR"
+      ]
+    },
+    {
+      "name": "partners/p1/products/youtube_premium_br",
+      "titles": [
+        {
+          "languageCode": "pt-BR",
+          "text": "YouTube Premium"
+        }
+      ],
+      "productType": "PRODUCT_TYPE_SUBSCRIPTION",
+      "regionCodes": [
+        "BR"
+      ]
+    }
+  ]
+}

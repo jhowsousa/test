@@ -1,0 +1,9 @@
+{
+  "subscription": {
+    "name": "partners/p1/subscriptions/sub_br_123",
+    "state": "STATE_CANCELLED",
+    "cancellationDetails": {
+      "reason": "CANCELLATION_REASON_REMORSE"
+    }
+  }
+}
